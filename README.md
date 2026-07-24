@@ -308,7 +308,7 @@ This project follows [Semantic Versioning](https://semver.org/):
 - **MINOR**: Backward-compatible functionality additions
 - **PATCH**: Backward-compatible bug fixes
 
-Current version: **0.1.0** (Alpha)
+Current version: **0.2.0** (Beta)
 
 ## License
 
