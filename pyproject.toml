@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "budget-cli"
+version = "0.1.0"
+description = "A command-line tool for budget management and financial tracking"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Anish Shinde", email = "anishshinde@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "tabulate>=0.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "bandit>=1.7.0",
+    "build>=0.10.0",
+    "twine>=4.0.0",
+]
+
+[project.scripts]
+budget-cli = "budget_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["budget_cli*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--cov=budget_cli --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["budget_cli"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80

@@ -1,0 +1,13 @@
+[flake8]
+exclude = 
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    env,
+    .tox,
+    build,
+    dist,
+    *.egg-info
+max-line-length = 100
+max-complexity = 10
